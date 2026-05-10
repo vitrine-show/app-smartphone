@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica do Smartphone - Biblioteca de Prompts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .neon-border {
+            border: 1px solid #a3e635;
+            box-shadow: 0 0 10px rgba(163, 230, 53, 0.2);
+        }
+
+        .neon-text {
+            color: #a3e635;
+            text-shadow: 0 0 5px rgba(163, 230, 53, 0.5);
+        }
+
+        .prompt-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-card:hover {
+            border-color: #a3e635;
+            transform: translateY(-2px);
+        }
+
+        .copy-button {
+            background: #a3e635;
+            color: #000000;
+            transition: all 0.2s ease;
+        }
+
+        .copy-button:active {
+            transform: scale(0.95);
+            background: #bef264;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3e635;
+        }
+
+        .toast {
+            visibility: hidden;
+            min-width: 200px;
+            margin-left: -100px;
+            background-color: #a3e635;
+            color: #000;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            font-weight: bold;
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        
+        .logo-container svg {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header & Logo Section -->
+    <header class="max-w-6xl mx-auto flex flex-col items-center mb-12">
+        <div class="logo-container mb-4">
+            <svg width="260" height="80" viewBox="0 0 260 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="5" width="40" height="70" rx="6" stroke="white" stroke-width="3"/>
+                <path d="M10 40H20L25 25L35 55L40 40H50" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="30" cy="68" r="3" fill="white"/>
+                <text x="60" y="45" font-family="Inter" font-weight="800" font-size="34" fill="white">Clínica do</text>
+                <text x="60" y="72" font-family="Inter" font-weight="300" font-size="28" fill="white">smartphone</text>
+            </svg>
+        </div>
+        <p class="text-gray-400 text-center max-w-lg">Copiador oficial de prompts para geração de imagens Grok. Estilo visual Premium Black & Lime Green.</p>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="max-w-4xl mx-auto mb-10">
+        <div class="relative">
+            <input type="text" id="searchInput" placeholder="Pesquisar prompt (ex: Película, iPhone, Stanley...)" 
+                class="w-full bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl py-4 px-6 text-white focus:outline-none focus:border-lime-400 transition-colors">
+            <div class="absolute right-4 top-4 text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto">
+        <div id="promptsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Prompts will be injected here -->
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Prompt copiado!</div>
+
+    <script>
+        const promptLibrary = [
+            // PRODUTOS INDIVIDUAIS (1-50)
+            { title: "1 — Película Vidro Transparente", text: "Ultra clean premium product composition on a deep pure black background with no texture. A transparent tempered glass screen protector displayed upright with subtle thin green rim light outlining the edges. Minimal reflection and soft shadow beneath the product. Strong negative space and controlled low-key studio lighting. No text, no logos, no glow spill. High-end editorial e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "2 — Película Vidro Fosca", text: "Ultra clean premium studio composition on a deep pure black background. A matte anti-glare tempered glass screen protector slightly angled to reveal its frosted surface. Thin green rim light outlining the edges with soft shadow beneath. Strong negative space and minimal reflection. No text or visual noise. High-end editorial product photography style. 1080x1440 vertical." },
+            { title: "3 — Película Privativa", text: "Ultra clean editorial tech composition on a pure black background with no texture. A privacy screen protector displayed upright with a darker center showing privacy effect. Thin green rim light accentuating the edges and subtle soft shadow beneath. Strong negative space and refined low-key lighting. No text or glow effects. Premium studio aesthetic. 1080x1440 vertical." },
+            { title: "4 — Película Hidrogel Transparente", text: "Ultra clean premium product composition on a deep pure black background. A flexible hydrogel screen protector slightly curved to show elasticity and transparency. Thin green rim light along the edges highlighting the flexible material. Soft diffused shadow beneath with minimal reflection. Strong negative space. No text. High-end e-commerce studio aesthetic. 1080x1440 vertical." },
+            { title: "5 — Capinha Silicone", text: "Ultra clean premium product layout on a deep pure black background. A matte silicone smartphone case standing upright with minimal design. Thin green rim light outlining the edges and camera cutout. Soft shadow beneath the product with minimal reflection. Strong negative space and controlled low-key lighting. No text or logos. Editorial e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "6 — Capinha Série Ouro", text: "Ultra clean luxury product composition on a pure black background. A premium smartphone case with subtle metallic gold accents and smooth matte finish displayed upright. Thin green rim light defining the silhouette and edges. Soft diffused shadow beneath with minimal reflection. Strong negative space. No text. High-end studio aesthetic. 1080x1440 vertical." },
+            { title: "7 — Capinha Série Prata", text: "Ultra clean editorial product composition on a deep pure black background. A premium smartphone case with metallic silver edges and matte body standing upright. Thin green rim light outlining the edges and camera area. Soft shadow beneath and strong negative space. Minimal reflection and controlled low-key lighting. No text. 1080x1440 vertical." },
+            { title: "8 — Power Bank 10000", text: "Ultra clean premium product composition on a pure black background. A compact matte black power bank standing vertically with refined low-key lighting. Thin green rim light along the edges emphasizing the minimal geometry. Soft shadow beneath with minimal reflection. Strong negative space. No text. High-end studio aesthetic. 1080x1440 vertical." },
+            { title: "9 — Power Bank 20000", text: "Ultra clean premium studio composition on a deep pure black background. A large capacity power bank positioned upright with matte finish and clean geometry. Thin green rim light highlighting the edges. Soft diffused shadow beneath and strong negative space. Minimal reflection and no visual noise. 1080x1440 vertical." },
+            { title: "10 — Power Bank 30000", text: "Ultra clean editorial tech composition on a pure black background. A high-capacity power bank with solid rectangular shape displayed upright. Thin green rim light accentuating the silhouette with soft shadow beneath. Strong negative space and controlled lighting. No text or glow effects. 1080x1440 vertical." },
+            { title: "11 — Carregador USB", text: "Ultra clean premium product layout on a deep pure black background. A compact USB wall charger standing upright with matte finish and subtle thin green rim light along edges and plug pins. Soft shadow beneath and minimal reflection. Strong negative space. High-end studio aesthetic. 1080x1440 vertical." },
+            { title: "12 — Carregador USB Duplo", text: "Ultra clean premium studio composition on pure black background. A dual-port USB charger displayed upright with thin green rim light outlining the edges and ports. Soft shadow beneath and minimal reflection. Strong negative space and low-key lighting. 1080x1440 vertical." },
+            { title: "13 — Carregador USB-C 30W", text: "Ultra clean editorial tech composition on deep black background. A compact USB-C fast charger standing upright with minimal matte finish and thin green rim light defining its edges. Soft shadow beneath with minimal reflection. Strong negative space. Premium e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "14 — Carregador Veicular", text: "Ultra clean premium product composition on a pure black background. A compact car charger adapter displayed upright with thin green rim light outlining its cylindrical shape. Soft shadow beneath and strong negative space. Minimal reflection and no glow effects. 1080x1440 vertical." },
+            { title: "15 — Carregador por Indução", text: "Ultra clean premium studio composition on deep black background. A wireless charging pad with minimal circular design placed flat on the surface with subtle green rim lighting around the edge. Soft shadow beneath and strong negative space. High-end editorial aesthetic. 1080x1440 vertical." },
+            { title: "16 — Cabo USB iPhone", text: "Ultra clean editorial product composition on a pure black background. A charging cable neatly coiled with subtle thin green rim light accentuating the cable curves. Soft shadow beneath with minimal reflection. Strong negative space. No text. 1080x1440 vertical." },
+            { title: "17 — Cabo USB Tipo-C", text: "Ultra clean premium studio composition on deep black background. A braided USB-C charging cable gently curved across the surface with thin green rim light highlighting its shape. Soft shadow beneath and minimal reflection. Strong negative space. 1080x1440 vertical." },
+            { title: "18 — Cabo USB V8", text: "Ultra clean premium product layout on a pure black background. A micro USB charging cable slightly curved with subtle green rim lighting along the edges. Soft shadow beneath and minimal reflection. Strong negative space. 1080x1440 vertical." },
+            { title: "19 — Cabo USB-C Lightning", text: "Ultra clean editorial tech composition on deep black background. A premium charging cable with USB-C and lightning connectors arranged neatly with thin green rim light highlighting connectors and cable curve. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "20 — Fone com fio", text: "Ultra clean premium product composition on pure black background. A pair of wired earphones arranged elegantly with subtle green rim lighting outlining the cables and ear pieces. Soft shadow beneath and minimal reflection. Strong negative space. 1080x1440 vertical." },
+            { title: "21 — Fone JBL", text: "Ultra clean premium studio composition on deep black background. Sleek over-ear headphones displayed with refined minimal design and thin green rim light accentuating the silhouette. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "22 — Fone Bluetooth", text: "Ultra clean editorial tech composition on a pure black background. Wireless earbuds inside an open charging case with thin green rim light highlighting the edges. Soft shadow beneath and minimal reflection. Strong negative space. 1080x1440 vertical." },
+            { title: "23 — Microfone Lapela HD", text: "Ultra clean premium product layout on deep black background. A wireless lapel microphone kit arranged neatly with transmitter and receiver units highlighted by thin green rim light. Soft shadow beneath and minimal reflection. Strong negative space. 1080x1440 vertical." },
+            { title: "24 — Ring Light 26cm", text: "Ultra clean premium studio composition on a pure black background. A circular LED ring light mounted on a small tripod with subtle green rim light highlighting the outer edges. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "25 — Ring Light 36cm", text: "Ultra clean editorial product composition on deep black background. A large LED ring light standing on a tripod with minimal design and thin green rim lighting outlining the circular shape. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "26 — Bastão Selfie Tripé", text: "Ultra clean premium product layout on a pure black background. A compact selfie stick tripod partially extended with thin green rim light accentuating its edges. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "27 — Tripé B-Max", text: "Ultra clean editorial tech composition on deep black background. A compact smartphone tripod standing upright with thin green rim light defining the legs and head. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "28 — Smartwatch W54", text: "Ultra clean premium product composition on a pure black background. A modern smartwatch displayed upright with screen off and thin green rim light outlining the case and strap. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "29 — Pulseira Smartwatch Metal", text: "Ultra clean editorial product composition on deep black background. A metal smartwatch band slightly curved with subtle green rim lighting highlighting the metallic links. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "30 — Pulseira Silicone", text: "Ultra clean premium studio composition on a pure black background. A silicone smartwatch strap displayed curved with thin green rim light accentuating its flexible texture. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "31 — Pop Socket", text: "Ultra clean premium product layout on deep black background. A pop socket smartphone grip displayed upright with thin green rim light outlining the circular shape. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "32 — Abraçadeira Corrida", text: "Ultra clean editorial product composition on pure black background. A smartphone running armband slightly curved with thin green rim light highlighting the contours. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "33 — Lente Câmera iPhone", text: "Ultra clean premium studio composition on deep black background. A small smartphone camera lens protector set displayed neatly with thin green rim light outlining the circular shapes. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "34 — Cordão Universal", text: "Ultra clean editorial product composition on pure black background. A universal smartphone lanyard gently curved with thin green rim light highlighting the cord texture. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "35 — Capa Contra Chuva", text: "Ultra clean premium product composition on deep black background. A transparent waterproof smartphone pouch slightly inflated to show volume with thin green rim light along the edges. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "36 — Copo Stanley 1.2L", text: "Ultra clean editorial studio composition on a pure black background. A large insulated tumbler with matte finish displayed upright with thin green rim light outlining the silhouette. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "37 — Copo Stanley 473ml", text: "Ultra clean premium product composition on deep black background. A compact insulated tumbler displayed upright with minimal matte finish and thin green rim light accentuating the edges. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "38 — Copo Cuia Stanley", text: "Ultra clean editorial product layout on pure black background. A traditional insulated cup with curved silhouette highlighted by thin green rim light. Soft shadow beneath and minimal reflection. Strong negative space. 1080x1440 vertical." },
+            { title: "39 — Ventosa Celular", text: "Ultra clean premium product composition on deep black background. A smartphone suction mount displayed upright with thin green rim light outlining the round suction base. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "40 — Capinha Tablet", text: "Ultra clean editorial product composition on a pure black background. A tablet protective case displayed upright with thin green rim light outlining the edges and camera cutout. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "41 — Película Smartwatch", text: "Ultra clean premium product layout on deep black background. A transparent smartwatch screen protector displayed upright with thin green rim light highlighting its circular edges. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "42 — Fone Apple EarPods", text: "Ultra clean editorial product composition on pure black background. Sleek wired earphones arranged elegantly with thin green rim lighting accentuating the cables and earbuds. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "43 — Fonte Apple USB-C", text: "Ultra clean premium product composition on deep black background. A compact USB-C wall charger displayed upright with thin green rim light outlining the edges. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "44 — Power Bank Y5", text: "Ultra clean editorial tech composition on pure black background. A matte black power bank displayed upright with thin green rim light highlighting the edges. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "45 — Smartwatch W73", text: "Ultra clean premium studio composition on deep black background. A smartwatch displayed upright with minimal interface glow and thin green rim light outlining the silhouette. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "46 — Smartwatch W99", text: "Ultra clean editorial product composition on pure black background. A modern smartwatch with sleek design highlighted by thin green rim light around the case and strap. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "47 — Kit Smartwatch Pulseiras", text: "Ultra clean premium studio composition on deep black background. A smartwatch displayed alongside interchangeable straps arranged neatly with thin green rim light outlining each component. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "48 — Caixa de Som 8W", text: "Ultra clean editorial tech composition on pure black background. A compact portable speaker with matte finish displayed upright with thin green rim light outlining the edges. Soft shadow beneath and minimal reflection. 1080x1440 vertical." },
+            { title: "49 — Caixa de Som IPX6", text: "Ultra clean premium product composition on deep black background. A rugged waterproof portable speaker with subtle texture and thin green rim light highlighting its silhouette. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+            { title: "50 — Astronauta Star Light", text: "Ultra clean editorial studio composition on pure black background. A small astronaut-shaped ambient light decor piece displayed with soft lighting and thin green rim light outlining the silhouette. Soft shadow beneath and strong negative space. 1080x1440 vertical." },
+
+            // COMBINAÇÕES NUMERADAS (1-9)
+            { title: "Kit 1 — ENERGIA", text: "Ultra clean premium product composition on a deep pure black background with no texture. Three charging products arranged with strong negative space and precise low-key lighting. Center: 20000mAh Y6 power bank, matte black, vertical position, subtle thin green rim light on edges. Left: wireless induction charging pad with smartphone resting on it, minimal green edge accent, no glow spread. Right: compact 30W USB-C mini wall charger, matte black, controlled green contour light. Soft diffused shadow, almost no reflection. No text. No dramatic glow. Only precise thin green accent lighting. High-end e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "Kit 2 — CRIAÇÃO DE CONTEÚDO", text: "Ultra clean premium studio composition on a pure black background with no texture. Three content creation accessories with low, dramatic, controlled lighting. Center: 26cm LED ring light on tripod, LED softly illuminated with subtle internal green tint, no excessive brightness. Left: compact selfie stick tripod partially extended, matte black, thin green rim light. Right: B-Max tripod slightly open, precise green edge highlight defining structure. Minimal reflection, soft shadows, strong negative space. No text. No glow spill. Only refined green contour lighting. High-end e-commerce product photography. 1080x1440 vertical." },
+            { title: "Kit 3 — ÁUDIO", text: "Ultra clean premium product layout on deep black pure background, no texture. Low-key lighting with precise green rim accents. Center: wireless HD lapel microphone kit (transmitter and receiver), matte black, subtle green edge highlight. Left: sleek black over-ear headphones, minimal green contour light. Right: compact cylindrical 8W IPX6 portable speaker, matte black, thin green rim lighting. Soft diffused shadows, almost imperceptible reflection. No glow spread. No text. High-end studio e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "Kit 4 — LINHA IPHONE PREMIUM", text: "Ultra clean luxury product composition on deep pure black background. Low-key lighting with refined thin green rim light accents. Center: iPhone case Série Ouro with subtle metallic finish, precise green edge highlight. Left: detachable camera lens accessory for iPhone, matte black with minimal green contour light. Right: 2m USB-C to Lightning cable, neatly coiled, soft controlled green edge accent. Strong negative space, soft shadows, minimal reflection. No text. No glow effects. Premium high-end e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "Kit 5 — CAPAS SAMSUNG / MOTOROLA / XIAOMI", text: "Ultra clean premium product layout on a pure black background with no texture. Three silicone smartphone cases arranged with strong negative space and precise low lighting. Center: Samsung Série Prata case, smooth matte finish, thin green rim light. Left: Motorola silicone case, minimal green edge highlight. Right: Xiaomi silicone case, subtle controlled green contour light. Soft diffused shadow, no reflection glare. No glow spread. No text. High-end e-commerce studio aesthetic. 1080x1440 vertical." },
+            { title: "Kit 6 — PELÍCULAS", text: "Ultra clean premium composition on deep pure black background. Three transparent screen protection products displayed with controlled low-key lighting. Center: transparent glass and ceramic screen protector upright with thin green rim light defining edges. Left: frosted glass and ceramic screen protector with subtle matte texture visible, minimal green contour light. Right: transparent hydrogel film slightly curved to show flexibility, refined green edge accent. Almost no reflection. Strong negative space. No text. No glow spread. High-end studio e-commerce aesthetic. 1080x1440 vertical." },
+            { title: "Kit 7 — ESPORTE & SMART", text: "Ultra clean premium product composition on deep pure black background. Low-key dramatic lighting with precise thin green rim accents. Center: W54 ProMax smartwatch with screen off or very subtle interface glow, refined green edge highlight. Left: running phone armband, matte black, controlled green contour light. Right: metal smartwatch band displayed slightly curved, subtle green rim light emphasizing texture. Soft shadows, minimal reflection. No text. No glow spread. High-end e-commerce studio aesthetic. 1080x1440 vertical." },
+            { title: "Kit 8 — PRIVACIDADE & ACESSÓRIOS", text: "Ultra clean premium product layout on pure black background with no texture. Low-key lighting with precise thin green rim highlights. Center: privacy glass screen protector upright with subtle darkened surface, thin green edge accent. Left: hydrogel privacy film slightly curved showing flexibility, refined green contour light. Right: matte black pop socket accessory with minimal green rim light. Strong negative space, soft shadows, no glow spill. No text. High-end e-commerce studio aesthetic. 1080x1440 vertical." },
+            { title: "Kit 9 — UTILIDADE & LIFESTYLE", text: "Ultra clean premium product composition on deep pure black background. Controlled low-key lighting with thin precise green rim accents. Center: 1.2L Stanley-style insulated cup, matte dark finish, subtle green edge highlight defining silhouette. Left: waterproof phone rain cover slightly inflated to show transparency, refined green contour light. Right: universal shiny phone lanyard CC-101 gently curved, minimal green rim accent. Soft diffused shadows, almost no reflection. No glow spread. No text. High-end studio e-commerce aesthetic. 1080x1440 vertical." },
+
+            // HERO IMAGES (1-10)
+            { title: "Hero 1 — Ecossistema Smartphone", text: "Ultra clean cinematic tech composition on a deep pure black background. A premium smartphone standing vertically in the center surrounded by essential accessories: a matte silicone case, a tempered glass screen protector, wireless earbuds, and a compact power bank. All objects arranged with elegant spacing and thin green rim lighting outlining their silhouettes. Soft shadows and strong negative space. Ultra premium editorial product photography. No text. 1080x1440 vertical." },
+            { title: "Hero 2 — Proteção Premium", text: "Ultra clean luxury product composition on a deep black background. A premium smartphone case with metallic edges displayed upright beside a transparent screen protector and camera lens protector set. Thin neon green rim lighting outlining the products with soft shadows beneath. Minimal reflections and strong negative space. Editorial studio lighting. No text. 1080x1440 vertical." },
+            { title: "Hero 3 — Energia Ilimitada", text: "Ultra clean tech power composition on a pure black background. A high capacity matte black power bank centered with a compact fast charger and braided charging cable arranged beside it. Subtle green rim lighting highlighting edges and connectors. Soft shadows beneath and strong negative space. Premium editorial product photography. No text. 1080x1440 vertical." },
+            { title: "Hero 4 — Criador de Conteúdo", text: "Ultra clean studio creator composition on a deep black background. A circular LED ring light mounted on a tripod stands illuminated in the center with a wireless lapel microphone and compact tripod placed beside it. Thin green rim lighting outlining shapes with soft shadows beneath. Strong negative space and cinematic studio lighting. No text. 1080x1440 vertical." },
+            { title: "Hero 5 — Experiência Áudio", text: "Ultra clean premium audio composition on a deep black background. Sleek over-ear headphones placed beside a compact portable speaker with subtle green rim lighting outlining their silhouettes. Soft shadows beneath and strong negative space. High-end editorial product photography. No text. 1080x1440 vertical." },
+            { title: "Hero 6 — Smart Lifestyle", text: "Ultra clean luxury tech composition on a pure black background. A modern smartwatch displayed upright with interchangeable metal and silicone straps arranged beside it. Thin green rim lighting highlighting edges with soft shadows beneath. Strong negative space and refined studio lighting. No text. 1080x1440 vertical." },
+            { title: "Hero 7 — Tecnologia Essencial", text: "Ultra clean editorial product composition on deep black background. A smartphone standing upright in the center surrounded by everyday accessories: charging cable, wireless earbuds, compact charger and pop socket grip. Thin green rim lighting outlining each product. Soft shadows and strong negative space. Premium tech aesthetic. No text. 1080x1440 vertical." },
+            { title: "Hero 8 — Kit Mobile Creator", text: "Ultra clean cinematic studio composition on pure black background. A smartphone mounted inside a circular LED ring light with a wireless microphone and compact tripod beside it. Thin green rim lighting highlighting silhouettes with soft shadows beneath. Strong negative space and premium studio lighting. No text. 1080x1440 vertical." },
+            { title: "Hero 9 — Proteção Total", text: "Ultra clean premium protection composition on deep black background. A matte smartphone case standing upright beside a tempered glass protector and hydrogel film arranged elegantly. Thin green rim lighting outlining the edges with soft shadows beneath. Strong negative space and refined studio lighting. No text. 1080x1440 vertical." },
+            { title: "Hero 10 — Universo Tech", text: "Ultra clean cinematic technology composition on pure black background. A collection of smartphone accessories arranged in a semi circular layout: power bank, wireless earbuds, charging cable, smartwatch and silicone phone case. Thin green rim lighting outlining each silhouette with soft shadows beneath. Strong negative space and premium editorial aesthetic. No text. 1080x1440 vertical." }
+        ];
+
+        function renderPrompts(filter = "") {
+            const container = document.getElementById("promptsContainer");
+            container.innerHTML = "";
+            
+            const filtered = promptLibrary.filter(item => 
+                item.title.toLowerCase().includes(filter.toLowerCase()) || 
+                item.text.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement("div");
+                card.className = "prompt-card rounded-2xl p-6 flex flex-col h-full";
+                
+                card.innerHTML = `
+                    <h3 class="neon-text font-bold mb-4 text-lg">${item.title}</h3>
+                    <div class="relative flex-grow">
+                        <pre id="prompt-${index}" class="bg-black p-4 rounded-xl text-gray-300 text-sm whitespace-pre-wrap border border-[#1a1a1a] h-full font-mono">${item.text}</pre>
+                    </div>
+                    <button onclick="copyPrompt('prompt-${index}')" class="copy-button mt-4 w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        COPIAR PROMPT
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function copyPrompt(id) {
+            const text = document.getElementById(id).innerText;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "toast show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            renderPrompts(e.target.value);
+        });
+
+        window.onload = () => renderPrompts();
+    </script>
+</body>
+</html>
